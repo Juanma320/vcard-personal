@@ -1,43 +1,53 @@
-# Astro Starter Kit: Minimal
+# Juan M. Molina | Portafolio Personal
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+¡Bienvenido al repositorio de mi portafolio personal! Esta es una aplicación web moderna, rápida y bilingüe diseñada para mostrar mi trayectoria profesional como Ingeniero de Software, mis proyectos y mis habilidades técnicas.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 Tecnologías
 
-## 🚀 Project Structure
+Este proyecto está construido con un stack de última generación para garantizar el mejor rendimiento y experiencia de usuario:
 
-Inside of your Astro project, you'll see the following folders and files:
+- **[Astro 5](https://astro.build/)**: Framework web para una carga ultra rápida.
+- **[Tailwind CSS 4](https://tailwindcss.com/)**: Motor de estilos de última generación para un diseño moderno y fluido.
+- **JavaScript (ES6+)**: Lógica dinámica y reactiva.
+- **i18n**: Sistema de traducción personalizado para soporte bilingüe completo.
+
+## ✨ Características Destacadas
+
+- 🌐 **Bilingüe (ES/EN)**: Traducción completa de todo el contenido del sitio en tiempo real.
+- 🌙 **Modo Oscuro/Claro**: Gestión de temas con persistencia en el navegador.
+- 📱 **Diseño Responsivo**: Experiencia optimizada para móviles, tablets y escritorio.
+- 🧩 **Arquitectura Modular**: Componentes de Astro reutilizables y limpios.
+- 📑 **Currículum Dinámico**: Sección de experiencia y educación detallada.
+- 🔍 **Filtro de Portafolio**: Navegación fluida por proyectos mediante categorías.
+- ✉️ **Formulario de Contacto**: Integración directa para consultas.
+
+## 📂 Estructura del Proyecto
 
 ```text
 /
-├── public/
+├── public/          # Activos estáticos (PDFs, imágenes)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/  # Componentes modulares (.astro)
+│   ├── data/        # Diccionarios de traducción (translations.js)
+│   ├── layouts/     # Plantilla principal del sitio
+│   ├── pages/       # Punto de entrada principal (index.astro)
+│   ├── scripts/     # Lógica de cliente (i18n, temas)
+│   └── styles/      # Estilos globales y Tailwind
+├── astro.config.mjs # Configuración de Astro y Vite
+└── package.json     # Dependencias y scripts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🧞 Comandos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Comando | Acción |
+| :--- | :--- |
+| `pnpm install` | Instala las dependencias necesarias. |
+| `pnpm dev` | Inicia el servidor de desarrollo en `localhost:4321`. |
+| `pnpm build` | Compila el sitio para producción en `./dist/`. |
+| `pnpm preview` | Previsualiza la compilación de producción localmente. |
 
-## 🧞 Commands
+---
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Diseñado y desarrollado por **Juan M. Molina**. 2026.
