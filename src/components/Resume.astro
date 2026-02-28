@@ -1,0 +1,299 @@
+---
+import Icons from "../components/icons/Icons.astro";
+---
+
+<article data-page="resume" class="resume">
+    <!-- Encabezado -->
+    <header class="mb-8">
+        <h2
+            class="text-3xl font-semibold text-white mb-2"
+            data-i18n="resumeTitle"
+        >
+        </h2>
+        <div class="w-12 h-1 bg-primary rounded"></div>
+    </header>
+
+    <!-- Timeline -->
+    <div class="space-y-12">
+        <!-- Educación -->
+        <section>
+            <div class="flex items-center mb-6">
+                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                    <Icons name="book" class="w-6 h-6 theme-icon" />
+                </div>
+                <h3
+                    class="text-2xl font-semibold text-white"
+                    data-i18n="education"
+                >
+                </h3>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Universidad -->
+                <div class="border-l-2 border-neutral-700 pl-6">
+                    <h4
+                        class="text-white font-semibold text-lg"
+                        data-i18n="softwareEngineering"
+                    >
+                    </h4>
+                    <span
+                        class="text-primary text-sm"
+                        data-i18n="educationPeriod"></span>
+                    <p class="text-gray-400 mt-2" data-i18n="educationDesc"></p>
+                </div>
+
+                <!-- INCAP -->
+                <div class="border-l-2 border-neutral-700 pl-6">
+                    <h4
+                        class="text-white font-semibold text-lg"
+                        data-i18n="incapTitle"
+                    >
+                    </h4>
+                    <span class="text-primary text-sm" data-i18n="incapPeriod"
+                    ></span>
+                    <p class="text-gray-400 mt-2" data-i18n="incapDesc"></p>
+                </div>
+
+                <!-- Certificaciones -->
+                <div class="border-l-2 border-neutral-700 pl-6">
+                    <h4
+                        class="text-white font-semibold text-lg"
+                        data-i18n="certificationsTitle"
+                    >
+                    </h4>
+                    <div
+                        class="text-gray-400 mt-2"
+                        data-i18n="certificationsList"
+                        data-list="ul"
+                    >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiencia -->
+        <section>
+            <div class="flex items-center mb-6">
+                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                    <Icons name="briefcase" class="w-6 h-6 theme-icon" />
+                </div>
+                <h3
+                    class="text-2xl font-semibold text-white"
+                    data-i18n="experience"
+                >
+                </h3>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Unydos Consulting SAS -->
+                <div class="border-l-2 border-neutral-700 pl-6">
+                    <h4
+                        class="text-white font-semibold text-lg"
+                        data-i18n="unydosTitle"
+                    >
+                    </h4>
+                    <span class="text-primary text-sm" data-i18n="unydosPeriod"
+                    ></span>
+                    <p
+                        class="text-gray-400 mt-2 mb-2"
+                        data-i18n="unydosCompany"
+                    >
+                    </p>
+                    <ul
+                        class="text-gray-400 text-sm space-y-1 list-disc list-inside"
+                    >
+                        <li data-i18n="unydosResp1"></li>
+                        <li data-i18n="unydosResp2"></li>
+                        <li data-i18n="unydosResp3"></li>
+                        <li data-i18n="unydosResp4"></li>
+                        <li data-i18n="unydosResp5"></li>
+                        <li data-i18n="unydosResp6"></li>
+                        <li data-i18n="unydosResp7"></li>
+                        <li data-i18n="unydosResp8"></li>
+                        <li data-i18n="unydosResp9"></li>
+                        <li data-i18n="unydosResp10"></li>
+                        <li data-i18n="unydosResp11"></li>
+                    </ul>
+                </div>
+
+                <!-- Freelance -->
+                <div class="border-l-2 border-neutral-700 pl-6">
+                    <h4
+                        class="text-white font-semibold text-lg"
+                        data-i18n="freelanceDeveloper"
+                    >
+                    </h4>
+                    <span
+                        class="text-primary text-sm"
+                        data-i18n="freelancePeriod"></span>
+                    <ul
+                        class="text-gray-400 text-sm space-y-1 list-disc list-inside mt-2"
+                    >
+                        <li data-i18n="freelanceResp1"></li>
+                        <li data-i18n="freelanceResp2"></li>
+                        <li data-i18n="freelanceResp3"></li>
+                        <li data-i18n="freelanceResp4"></li>
+                        <li data-i18n="freelanceResp5"></li>
+                        <li data-i18n="freelanceResp6"></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades -->
+        <section>
+            <h3
+                class="text-2xl font-semibold text-white mb-6"
+                data-i18n="skills"
+            >
+            </h3>
+            <div class="space-y-6">
+                <!-- Frontend -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons name="monitor" class="w-6 h-6 mr-3 theme-icon" />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="frontendTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="frontendList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons name="server" class="w-6 h-6 mr-3 theme-icon" />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="backendTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="backendList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Bases de Datos -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons
+                            name="database"
+                            class="w-6 h-6 mr-3 theme-icon"
+                        />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="databasesTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="databasesList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Infraestructura -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons name="cloud" class="w-6 h-6 mr-3 theme-icon" />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="infraTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="infraList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Ciberseguridad -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons name="shield" class="w-6 h-6 mr-3 theme-icon" />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="securityTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="securityList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Gestión y metodologías -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons
+                            name="clipboard_list"
+                            class="w-6 h-6 mr-3 theme-icon"
+                        />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="managementTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="managementList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+
+                <!-- Habilidades Blandas -->
+                <div
+                    class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700"
+                >
+                    <div class="flex items-center mb-4">
+                        <Icons name="users" class="w-6 h-6 mr-3 theme-icon" />
+                        <h4
+                            class="text-white font-semibold text-lg"
+                            data-i18n="softTitle"
+                        >
+                        </h4>
+                    </div>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 gap-3"
+                        data-i18n="softList"
+                        data-list="tags"
+                    >
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</article>

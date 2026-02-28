@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-dark: #FFDB70;
+  --color-primary-light: #F59E0B;
+  --color-dark-bg: #121212;
+  --color-dark-card: #1E1E1F;
+  --color-dark-border: #3A3A3A;
+
+  --color-light-bg: #F8F9FA;
+  --color-light-card: #FFFFFF;
+  --color-light-border: #E5E7EB;
+  --color-light-text: #1F2937;
+  --color-light-text-secondary: #6B7280;
+
+  --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.25);
+  --shadow-card-light: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  --font-family-sans: Poppins, sans-serif;
+}
+
+/* Tema oscuro (por defecto) */
+.dark,
+:root {
+  --bg-primary: var(--color-dark-bg);
+  --bg-card: var(--color-dark-card);
+  --border-color: var(--color-dark-border);
+  --text-primary: #FFFFFF;
+  --text-secondary: #D1D5DB;
+  --shadow: var(--shadow-card);
+  --color-primary: var(--color-primary-dark);
+}
+
+/* Tema claro */
+.light {
+  --bg-primary: var(--color-light-bg);
+  --bg-card: var(--color-light-card);
+  --border-color: var(--color-light-border);
+  --text-primary: var(--color-light-text);
+  --text-secondary: var(--color-light-text-secondary);
+  --shadow: var(--shadow-card-light);
+  --color-primary: var(--color-primary-light);
+}
+
+/* Clases de tema aplicadas */
+.theme-bg {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-badge {
+  background-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.light .theme-badge {
+  background-color: #F3F4F6;
+  color: #6B7280;
+}
+
+/* Clases adicionales para elementos específicos */
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+/* Contenedores de iconos */
+.theme-icon-box {
+  background: linear-gradient(135deg, #525252, #404040);
+}
+
+.light .theme-icon-box {
+  background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+}
+
+.theme-icon-bg {
+  background-color: var(--bg-card);
+}
+
+/* Iconos de servicios y sidebar */
+.theme-icon {
+  color: var(--color-primary);
+}
+
+.light .theme-icon {
+  color: #6B7280;
+}
+
+/* Iconos del sidebar específicamente */
+.theme-sidebar-icon {
+  color: #9CA3AF;
+}
+
+.light .theme-sidebar-icon {
+  color: #6B7280;
+}
+
+.dark .theme-sidebar-icon {
+  color: var(--color-primary);
+}
+
+/* Títulos y encabezados */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary) !important;
+}
+
+/* Textos generales */
+p,
+span,
+div {
+  color: inherit;
+}
+
+/* Cards de servicios y habilidades */
+.bg-neutral-800 {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.text-white {
+  color: var(--text-primary) !important;
+}
+
+.text-gray-300,
+.text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+
+.border-neutral-700 {
+  border-color: var(--border-color) !important;
+}
+
+.bg-neutral-700 {
+  background-color: var(--border-color) !important;
+}
+
+/* Iconos en modo claro/oscuro */
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.light .theme-icon {
+  color: #6B7280 !important;
+}
+
+/* Clase bg-primary para usar variable de tema */
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+/* Portfolio specific styles to avoid conflicts */
+.portfolio .project-image-container {
+  background-color: #374151 !important;
+}
+
+.portfolio .project-image-container img {
+  display: block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.portfolio .project-image-container .project-overlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transition: all 0.3s ease !important;
+}
+
+.portfolio .project-image-container .eye-icon {
+  transition: all 0.3s ease !important;
+}
+
+/* Filter buttons cursor and hover */
+.portfolio .filter-btn {
+  cursor: pointer;
+}
+
+.portfolio .filter-btn:not(.active) {
+  color: #F3F4F6 !important;
+}
+
+.portfolio .filter-btn:not(.active):hover {
+  color: #9CA3AF !important;
+}
+
+/* Original portfolio animation */
+.portfolio .project-item {
+  display: none;
+}
+
+.portfolio .project-item.active {
+  display: block;
+  animation: scaleUp 0.25s ease forwards;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(0.5);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Article navigation styles - matching original */
+article {
+  display: none;
+}
+
+article.active {
+  display: block;
+  animation: fade 0.5s ease backwards;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar - exact match with original */
+.has-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.has-scrollbar::-webkit-scrollbar-track {
+  background: #2B2B2B;
+  border-radius: 5px;
+}
+
+.has-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+.has-scrollbar::-webkit-scrollbar-button {
+  width: 20px;
+}
+
+/* Navbar styles */
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #272728;
+  backdrop-filter: blur(10px);
+  border: 1px solid #383838;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+.light .navbar {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-light-border);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1);
+}
+
+.light .navbar-link {
+  color: #6B7280;
+}
+
+.light .navbar-link:hover,
+.light .navbar-link:focus {
+  color: #374151;
+}
+
+.light .navbar-link.active {
+  color: var(--color-primary);
+}
+
+.navbar-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.navbar-link {
+  color: #D6D6D6;
+  font-size: 11px;
+  padding: 20px 7px;
+  transition: color 0.25s ease;
+}
+
+.navbar-link:hover,
+.navbar-link:focus {
+  color: rgba(214, 214, 214, 0.7);
+}
+
+.navbar-link.active {
+  color: var(--color-primary);
+}
+
+@media (min-width: 580px) {
+  .navbar {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .navbar-list {
+    gap: 20px;
+  }
+
+  .navbar-link {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar-link {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    position: absolute;
+    bottom: auto;
+    top: 0;
+    left: auto;
+    right: 0;
+    width: max-content;
+    border-radius: 0 20px;
+    padding: 0 20px;
+    box-shadow: none;
+  }
+
+  .navbar-list {
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .navbar-link {
+    font-weight: 500;
+  }
+}
+
+/* Main body scrollbar for desktop */
+@media (min-width: 1250px) {
+  body::-webkit-scrollbar {
+    width: 20px;
+  }
+
+  body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  body::-webkit-scrollbar-thumb {
+    border: 5px solid #121212;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.11),
+      inset -1px -1px 0 rgba(255, 255, 255, 0.11);
+  }
+
+  body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  body::-webkit-scrollbar-button {
+    height: 60px;
+  }
+}
+
+/* Custom Tooltips */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 1000;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.tooltip:hover::before,
+.tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.light .tooltip::before {
+  background: rgba(55, 65, 81, 0.95);
+  color: white;
+}
+
+.light .tooltip::after {
+  border-top-color: rgba(55, 65, 81, 0.95);
+}
+
+/* Theme transition effects - excluding transform */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+*:not(svg):not(path) {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom text selection */
+::selection {
+  background-color: var(--color-primary);
+  color: #000000;
+}
+
+::-moz-selection {
+  background-color: var(--color-primary);
+  color: #000000;
+}

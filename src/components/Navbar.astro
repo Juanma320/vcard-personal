@@ -1,0 +1,59 @@
+---
+
+---
+
+<nav class="navbar">
+  <ul class="navbar-list">
+    <li class="navbar-item">
+      <button class="navbar-link active" data-nav-link data-i18n="about"
+      ></button>
+    </li>
+    <li class="navbar-item">
+      <button class="navbar-link" data-nav-link data-i18n="resume"></button>
+    </li>
+    <li class="navbar-item">
+      <button class="navbar-link" data-nav-link data-i18n="portfolio"></button>
+    </li>
+    <!--
+    <li class="navbar-item">
+      <button class="navbar-link" data-nav-link data-i18n="blog"></button>
+    </li>
+    -->
+    <li class="navbar-item">
+      <button class="navbar-link" data-nav-link data-i18n="contact"></button>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  // Obtener enlaces de navegación
+  const navigationLinks = document.querySelectorAll("[data-nav-link]");
+  const pages = document.querySelectorAll("[data-page]");
+
+  // Mapeo dinámico basado en el contenido del botón
+  function getPageFromButton(button) {
+    const navButtons = Array.from(navigationLinks);
+    const index = navButtons.indexOf(button);
+    // const pages = ["about", "resume", "portfolio", "blog", "contact"];
+    const pages = ["about", "resume", "portfolio", "contact"];
+    return pages[index] || "about";
+  }
+
+  // Agregar evento de clic a cada enlace
+  for (let i = 0; i < navigationLinks.length; i++) {
+    navigationLinks[i].addEventListener("click", function () {
+      const targetPage = getPageFromButton(this);
+
+      for (let j = 0; j < pages.length; j++) {
+        if (targetPage === pages[j].dataset.page) {
+          pages[j].classList.add("active");
+          navigationLinks[i].classList.add("active");
+          window.scrollTo(0, 0);
+        } else {
+          pages[j].classList.remove("active");
+          navigationLinks[j].classList.remove("active");
+        }
+      }
+    });
+  }
+</script>

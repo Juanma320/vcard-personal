@@ -1,0 +1,368 @@
+---
+import Icons from "../components/icons/Icons.astro";
+import { Image } from "astro:assets";
+---
+
+<aside
+    class="theme-card border rounded-2xl p-4 mb-4 max-h-28 overflow-hidden transition-all duration-500 lg:sticky lg:top-16 lg:max-h-max lg:h-fit lg:mb-0 lg:p-8 lg:w-80"
+    data-sidebar
+>
+    <div
+        class="sidebar-info flex justify-start items-center gap-4 lg:flex-col lg:text-center"
+    >
+        <figure
+            class="w-20 h-20 rounded-2xl lg:w-32 lg:h-32 lg:rounded-3xl lg:mb-4 overflow-hidden"
+        >
+            <Image
+                src="/Me.png"
+                alt="Juan M. Molina"
+                class="w-full h-full object-cover object-top"
+                width={128}
+                height={128}
+                loading="eager"
+            />
+        </figure>
+
+        <div class="info-content lg:mb-4">
+            <h1
+                class="text-lg font-medium theme-text mb-2 lg:text-2xl lg:font-semibold"
+            >
+                Juan M. Molina
+            </h1>
+            <p
+                class="text-xs theme-text theme-badge px-3 py-1 rounded-lg w-max lg:text-sm lg:px-4 lg:py-2 lg:mx-auto"
+                data-i18n="jobTitle"
+            >
+            </p>
+            <p
+                class="text-xs text-gray-400 mt-2 text-center hidden lg:block"
+                data-i18n="headline"
+            >
+            </p>
+        </div>
+
+        <button
+            class="info-more-btn absolute -top-4 -right-4 bg-gradient-to-br from-neutral-600 to-neutral-700 text-primary p-2 rounded-br-2xl text-xs transition-colors lg:hidden"
+            data-sidebar-btn
+        >
+            <span class="hidden">Show Contacts</span>
+            <span class="block">▼</span>
+        </button>
+    </div>
+
+    <div
+        class="sidebar-info-more opacity-0 invisible transition-all duration-500 lg:opacity-100 lg:visible"
+    >
+        <div class="border-t border-neutral-700 my-4 lg:my-6"></div>
+
+        <ul class="contacts-list space-y-4">
+            <li class="contact-item flex items-center gap-4">
+                <div
+                    class="icon-box w-8 h-8 theme-icon-box rounded-lg flex items-center justify-center text-primary relative"
+                >
+                    <div
+                        class="absolute inset-0.5 theme-icon-bg rounded-lg -z-10"
+                    >
+                    </div>
+                    <Icons name="mail" class="w-4 h-4 theme-sidebar-icon" />
+                </div>
+                <div class="contact-info">
+                    <p
+                        class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-0.5"
+                        data-i18n="email"
+                    >
+                    </p>
+                    <a
+                        href="mailto:juanma320@gmail.com"
+                        class="contact-link text-sm theme-text"
+                        >juanma320@gmail.com</a
+                    >
+                </div>
+            </li>
+
+            <li class="contact-item flex items-center gap-4">
+                <div
+                    class="icon-box w-8 h-8 theme-icon-box rounded-lg flex items-center justify-center text-primary relative"
+                >
+                    <div
+                        class="absolute inset-0.5 theme-icon-bg rounded-lg -z-10"
+                    >
+                    </div>
+                    <Icons name="phone" class="w-4 h-4 theme-sidebar-icon" />
+                </div>
+                <div class="contact-info">
+                    <p
+                        class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-0.5"
+                        data-i18n="phone"
+                    >
+                    </p>
+                    <a
+                        href="tel:+573178545799"
+                        class="contact-link text-sm theme-text"
+                        >(+57) 317 854 5799</a
+                    >
+                </div>
+            </li>
+
+            <li class="contact-item flex items-center gap-4">
+                <div
+                    class="icon-box w-8 h-8 theme-icon-box rounded-lg flex items-center justify-center text-primary relative"
+                >
+                    <div
+                        class="absolute inset-0.5 theme-icon-bg rounded-lg -z-10"
+                    >
+                    </div>
+                    <Icons name="birthday" class="w-4 h-4 theme-sidebar-icon" />
+                </div>
+                <div class="contact-info">
+                    <p
+                        class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-0.5"
+                        data-i18n="birthday"
+                    >
+                    </p>
+                    <time class="text-sm theme-text" data-i18n="birthdayDate"
+                    ></time>
+                </div>
+            </li>
+
+            <li class="contact-item flex items-center gap-4">
+                <div
+                    class="icon-box w-8 h-8 theme-icon-box rounded-lg flex items-center justify-center text-primary relative"
+                >
+                    <div
+                        class="absolute inset-0.5 theme-icon-bg rounded-lg -z-10"
+                    >
+                    </div>
+                    <Icons name="location" class="w-4 h-4 theme-sidebar-icon" />
+                </div>
+                <div class="contact-info">
+                    <p
+                        class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-0.5"
+                        data-i18n="location"
+                    >
+                    </p>
+                    <address
+                        class="text-sm theme-text not-italic"
+                        data-i18n="locationText"
+                    >
+                    </address>
+                </div>
+            </li>
+
+            <li class="contact-item flex items-center gap-4">
+                <div
+                    class="icon-box w-8 h-8 theme-icon-box rounded-lg flex items-center justify-center text-primary relative"
+                >
+                    <div
+                        class="absolute inset-0.5 theme-icon-bg rounded-lg -z-10"
+                    >
+                    </div>
+                    <Icons name="check_circle" class="w-4 h-4 theme-sidebar-icon" />
+                </div>
+                <div class="contact-info">
+                    <p
+                        class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-0.5"
+                        data-i18n="availability"
+                    >
+                    </p>
+                    <p
+                        class="text-sm theme-text"
+                        data-i18n="availabilityText"
+                    >
+                    </p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="border-t border-neutral-700 my-4 lg:my-6"></div>
+
+        <div class="mb-4">
+            <h4
+                class="contact-title text-gray-400 text-xs uppercase tracking-wide mb-3"
+                data-i18n="languages"
+            >
+            </h4>
+            <div
+                class="text-sm theme-text space-y-1"
+                data-i18n="languagesList"
+                data-list="ul"
+            >
+            </div>
+        </div>
+
+        <div class="border-t border-neutral-700 my-4 lg:my-6"></div>
+
+        <button
+            id="view-cv-btn"
+            class="block w-full bg-primary text-black text-center px-4 py-2 rounded-lg font-medium hover:bg-yellow-300 transition-colors mb-4"
+            data-i18n="viewCV"
+        >
+        </button>
+
+        <div class="border-t border-neutral-700 my-4 lg:my-6"></div>
+
+        <ul
+            class="social-list flex justify-start items-center gap-4 pb-1 pl-2 lg:justify-center lg:pl-0"
+        >
+            <li class="social-item">
+                <a
+                    href="https://linkedin.com/in/juanma320"
+                    class="social-link text-gray-400 text-lg hover:text-gray-300 transition-colors tooltip"
+                    data-i18n-aria="linkedin"
+                    data-tooltip="LinkedIn"
+                    target="_blank"
+                >
+                    <Icons name="linkedin" />
+                </a>
+            </li>
+            <li class="social-item">
+                <a
+                    href="https://github.com/Juanma320"
+                    class="social-link text-gray-400 text-lg hover:text-gray-300 transition-colors tooltip"
+                    data-i18n-aria="github"
+                    data-tooltip="GitHub"
+                    target="_blank"
+                >
+                    <Icons name="github" />
+                </a>
+            </li>
+            <li class="social-item">
+                <a
+                    href="https://www.instagram.com/juanma.320"
+                    class="social-link text-gray-400 text-lg hover:text-gray-300 transition-colors tooltip"
+                    data-i18n-aria="instagram"
+                    data-tooltip="Instagram"
+                    target="_blank"
+                >
+                    <Icons name="instagram" />
+                </a>
+            </li>
+        </ul>
+
+        <div class="border-t border-neutral-700 my-4 lg:my-6"></div>
+
+        <!-- Controles de Usuario -->
+        <div class="flex justify-center items-center gap-4">
+            <button
+                id="theme-toggle"
+                class="w-10 h-10 bg-neutral-700 hover:bg-neutral-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 tooltip hover:scale-105 active:scale-95"
+                data-i18n-aria="themeToggle"
+                data-tooltip="Cambiar tema"
+            >
+                <Icons
+                    name="moon"
+                    class="w-5 h-5 transition-transform duration-300"
+                    id="theme-icon"
+                />
+            </button>
+            <button
+                id="language-toggle"
+                class="w-10 h-10 bg-neutral-700 hover:bg-neutral-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 text-sm font-medium tooltip hover:scale-105 active:scale-95"
+                data-i18n-aria="languageToggle"
+                data-tooltip="Cambiar idioma"
+            >
+                ES
+            </button>
+        </div>
+    </div>
+</aside>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sidebar = document.querySelector("[data-sidebar]");
+        const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+        const sidebarInfoMore = document.querySelector(".sidebar-info-more");
+        const themeToggle = document.getElementById("theme-toggle");
+
+        // Sidebar toggle
+        if (sidebarBtn && sidebar && sidebarInfoMore) {
+            sidebarBtn.addEventListener("click", () => {
+                const isActive = sidebar.classList.contains("active");
+
+                if (isActive) {
+                    sidebar.classList.remove("active", "max-h-96");
+                    sidebar.classList.add("max-h-28");
+                    sidebarInfoMore.classList.remove("opacity-100", "visible");
+                    sidebarInfoMore.classList.add("opacity-0", "invisible");
+                } else {
+                    sidebar.classList.add("active", "max-h-96");
+                    sidebar.classList.remove("max-h-28");
+                    sidebarInfoMore.classList.add("opacity-100", "visible");
+                    sidebarInfoMore.classList.remove("opacity-0", "invisible");
+                }
+            });
+        }
+
+        // Theme toggle
+        if (themeToggle) {
+            const savedTheme = localStorage.getItem("theme") || "dark";
+            const themeIcon = themeToggle.querySelector("svg");
+
+            function updateThemeIcon(theme) {
+                const iconPath =
+                    theme === "dark"
+                        ? `<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />`
+                        : `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />`;
+                themeIcon.innerHTML = iconPath;
+            }
+
+            // Aplicar tema inicial
+            document.documentElement.className = savedTheme;
+            updateThemeIcon(savedTheme);
+
+            themeToggle.addEventListener("click", () => {
+                // Añadir efecto de rotación
+                themeIcon.style.transform = "rotate(180deg)";
+
+                // Añadir transición de página
+                document.body.style.transition = "all 0.3s ease";
+                document.body.style.opacity = "0.8";
+
+                setTimeout(() => {
+                    const currentTheme = document.documentElement.className;
+                    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+                    document.documentElement.className = newTheme;
+                    localStorage.setItem("theme", newTheme);
+                    updateThemeIcon(newTheme);
+
+                    // Restaurar opacidad
+                    document.body.style.opacity = "1";
+
+                    // Restaurar rotación del ícono
+                    setTimeout(() => {
+                        themeIcon.style.transform = "rotate(0deg)";
+                    }, 150);
+                }, 150);
+            });
+        }
+
+        // Language toggle
+        const languageToggle = document.getElementById("language-toggle");
+        if (languageToggle) {
+            languageToggle.addEventListener("click", () => {
+                // Transición suave de slide horizontal
+                document.body.style.transform = "translateX(-8px)";
+                document.body.style.transition = "transform 0.15s ease";
+
+                setTimeout(() => {
+                    document.body.style.transform = "translateX(8px)";
+
+                    setTimeout(() => {
+                        document.body.style.transform = "translateX(0)";
+                    }, 80);
+                }, 80);
+            });
+        }
+
+        // CV - Abrir PDF según idioma
+        const viewCvBtn = document.getElementById("view-cv-btn");
+        if (viewCvBtn) {
+            viewCvBtn.addEventListener("click", () => {
+                const currentLang = localStorage.getItem("language") || "es";
+                const cvFile = currentLang === "es" ? "/CV_Juan_Molina_ES.pdf" : "/CV_Juan_Molina_EN.pdf";
+                window.open(cvFile, "_blank");
+            });
+        }
+    });
+</script>

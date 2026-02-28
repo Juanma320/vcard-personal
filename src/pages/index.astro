@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Navbar from "../components/Navbar.astro";
+import About from "../components/About.astro";
+import Resume from "../components/Resume.astro";
+import Portfolio from "../components/Portfolio.astro";
+import Blog from "../components/Blog.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Layout title="Juan Molina | Personal Portfolio">
+	<main
+		class="mx-4 mt-4 mb-20 min-w-64 lg:max-w-6xl lg:mx-auto lg:flex lg:gap-6 lg:mb-16 lg:mt-16"
+	>
+		<!-- Sidebar -->
+		<Sidebar />
+
+		<!-- Contenido principal -->
+		<div class="main-content relative w-full lg:w-3/4">
+			<!-- Navbar -->
+			<Navbar />
+
+			<!-- Páginas en contenedor -->
+			<div class="theme-card border rounded-2xl p-4 shadow-lg">
+				<About />
+				<Resume />
+				<Portfolio />
+				<!-- <Blog /> -->
+				<Contact />
+			</div>
+		</div>
+	</main>
+</Layout>

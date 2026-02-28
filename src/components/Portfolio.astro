@@ -1,0 +1,526 @@
+---
+import Icons from "../components/icons/Icons.astro";
+
+const projects = [
+    {
+        title: "Consultorio Odontológico NPO",
+        category: "web-design",
+        image: "/images/projects/consultorio-npo.png",
+        date: "2025",
+        description: "Sitio web profesional para clínica odontológica, con catálogo de tratamientos e integración de contacto.",
+        i18n: "projectConsultorioNPO",
+        demoUrl: "https://www.consultorionpo.com/",
+    },
+    {
+        title: "Modern CRUD App",
+        category: "web-development",
+        image: "/images/projects/modern-crud-app.png",
+        date: "2025",
+        description: "Aplicación CRUD moderna con React, Node.js y MongoDB",
+        i18n: "projectModernCrud",
+        demoUrl: "https://modern-crud-app.vercel.app/",
+        githubUrl: "https://github.com/Juanma320/CRUD-React-Vite",
+    },
+    {
+        title: "School Management Project",
+        category: "applications",
+        image: "/images/projects/school-management.png",
+        date: "Jun 2023 - Oct 2023",
+        description:
+            "App académica full-stack con CodeIgniter, Bootstrap y MySQL",
+        i18n: "projectSchoolMgmt",
+        demoModalId: "modal-school-management",
+        githubUrl: "https://github.com/Juanma320/schoolsalesiano-main",
+    },
+    {
+        title: "Invsoft",
+        category: "web-development",
+        image: "/images/projects/invsoft.png",
+        date: "Ago 2022 - Dic 2022",
+        description: "E-commerce full-stack con stack MERN",
+        i18n: "projectInvsoft",
+        demoModalId: "modal-invsoft",
+        githubUrl: "https://github.com/Juanma320/invsoft",
+    },
+    {
+        title: "Agrosoft",
+        category: "applications",
+        image: "/images/projects/agrosoft.png",
+        date: "Mar 2022 - Jun 2022",
+        description:
+            "Ciberseguridad para app de deep learning en detección de enfermedades del café",
+        i18n: "projectAgrosoft",
+        demoModalId: "modal-agrosoft",
+    },
+    {
+        title: "Sales Analytics Dashboard",
+        category: "applications",
+        image: "/images/projects/sales-dashboard.png",
+        date: "2026",
+        description: "Plataforma interactiva de análisis de ventas con autenticación, gráficos en tiempo real y soporte bilingüe.",
+        i18n: "projectSalesDashboard",
+        demoUrl: "https://sales-analytics-dashboard-21l9.onrender.com/",
+        githubUrl: "https://github.com/Juanma320/sales-analytics-dashboard",
+    },
+    {
+        title: "Audio Transcriptor v2.0",
+        category: "applications",
+        image: "/images/projects/audio-transcriptor.png",
+        date: "2024",
+        description: "Aplicación de escritorio para procesamiento y transcripción masiva de audio con Python.",
+        i18n: "projectAudioTranscriptor",
+        demoModalId: "modal-audio-transcriptor",
+        /*
+        EJEMPLO DE CÓMO USAR DEMOVIDEO Y DEMOIMAGES
+        TODO - Tomar capturas de pantalla del proyecto y agregarlas aquí
+        demoVideo: "/images/projects/audio-transcriptor.mp4",
+        demoImages: [
+            "/images/projects/audio-transcriptor.png",
+            "/images/projects/invsoft.png",
+            "/images/projects/sales-dashboard.png",
+        ],
+        */
+        githubUrl: "https://github.com/Juanma320/Audio-Transcriptor",
+    },
+];
+---
+
+<article data-page="portfolio" class="portfolio">
+    <header class="mb-8">
+        <h2
+            class="text-3xl font-semibold text-white mb-2"
+            data-i18n="portfolioTitle"
+        >
+        </h2>
+        <div class="w-12 h-1 bg-primary rounded"></div>
+    </header>
+
+    <!-- Botones de filtrado -->
+    <div class="mb-8">
+        <ul class="flex flex-wrap gap-4">
+            <li>
+                <button
+                    class="filter-btn active text-primary px-4 py-2 transition-colors"
+                    data-filter="all"
+                    data-i18n="all"></button>
+            </li>
+            <li>
+                <button
+                    class="filter-btn px-4 py-2 transition-colors"
+                    data-filter="web-design"
+                    data-i18n="webDesign"></button>
+            </li>
+            <li>
+                <button
+                    class="filter-btn px-4 py-2 transition-colors"
+                    data-filter="applications"
+                    data-i18n="applications"></button>
+            </li>
+            <li>
+                <button
+                    class="filter-btn px-4 py-2 transition-colors"
+                    data-filter="web-development"
+                    data-i18n="webDevelopmentFilter"></button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Proyectos -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+            projects.map((project) => (
+                <div
+                    class="project-item active bg-neutral-800 rounded-2xl overflow-hidden border border-neutral-700 hover:border-neutral-600 transition-colors group"
+                    data-category={project.category}
+                >
+                    {project.demoUrl ? (
+                        <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            class="project-image-container relative overflow-hidden h-40 block cursor-pointer"
+                        >
+                            {project.image ? (
+                                <img
+                                    class="project-image w-full h-40 object-cover transition-transform duration-300"
+                                    src={project.image}
+                                    alt={project.title}
+                                />
+                            ) : (
+                                <div class="w-full h-40 bg-neutral-700 flex items-center justify-center text-4xl text-white">
+                                    📁
+                                </div>
+                            )}
+                            <div
+                                class="project-overlay flex items-center justify-center transition-all duration-300"
+                                style="background: rgba(0,0,0,0); opacity: 0;"
+                            >
+                                <div
+                                    class="eye-icon transition-all duration-300"
+                                    style="opacity: 0; transform: scale(0.75);"
+                                >
+                                    <Icons
+                                        name="eye"
+                                        class="w-8 h-8 text-white"
+                                    />
+                                </div>
+                            </div>
+                        </a>
+                    ) : project.demoModalId ? (
+                        <button
+                            type="button"
+                            data-modal-target={project.demoModalId}
+                            class="project-image-container w-full relative overflow-hidden h-40 block cursor-pointer text-left"
+                        >
+                            {project.image ? (
+                                <img
+                                    class="project-image w-full h-40 object-cover transition-transform duration-300"
+                                    src={project.image}
+                                    alt={project.title}
+                                />
+                            ) : (
+                                <div class="w-full h-40 bg-neutral-700 flex items-center justify-center text-4xl text-white">
+                                    📁
+                                </div>
+                            )}
+                            <div
+                                class="project-overlay flex items-center justify-center transition-all duration-300"
+                                style="background: rgba(0,0,0,0); opacity: 0;"
+                            >
+                                <div
+                                    class="eye-icon transition-all duration-300"
+                                    style="opacity: 0; transform: scale(0.75);"
+                                >
+                                    <Icons
+                                        name="eye"
+                                        class="w-8 h-8 text-white"
+                                    />
+                                </div>
+                            </div>
+                        </button>
+                    ) : (
+                        <div class="project-image-container relative overflow-hidden h-40">
+                            {project.image ? (
+                                <img
+                                    class="project-image w-full h-40 object-cover transition-transform duration-300"
+                                    src={project.image}
+                                    alt={project.title}
+                                />
+                            ) : (
+                                <div class="w-full h-40 bg-neutral-700 flex items-center justify-center text-4xl text-white">
+                                    📁
+                                </div>
+                            )}
+                            <div
+                                class="project-overlay flex items-center justify-center transition-all duration-300"
+                                style="background: rgba(0,0,0,0); opacity: 0;"
+                            >
+                                <div
+                                    class="eye-icon transition-all duration-300"
+                                    style="opacity: 0; transform: scale(0.75);"
+                                >
+                                    <Icons
+                                        name="eye"
+                                        class="w-8 h-8 text-white opacity-50"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="text-white font-semibold">
+                                {project.title}
+                            </h3>
+                            {project.githubUrl && (
+                                <a
+                                    href={project.githubUrl}
+                                    target="_blank"
+                                    class="text-gray-400 hover:text-white transition-colors"
+                                    title="Ver código"
+                                    aria-label="Ver código en GitHub"
+                                >
+                                    <Icons name="github" class="w-4 h-4" />
+                                </a>
+                            )}
+                        </div>
+                        <p class="text-gray-400 text-sm">{project.date}</p>
+                        <p class="text-gray-400 text-xs mt-1" data-i18n={project.i18n}>
+                            {project.description}
+                        </p>
+                    </div>
+                </div>
+            ))
+        }
+    </div>
+
+    <!-- Modals -->
+    {projects.filter(p => p.demoModalId).map(project => (
+        <div id={project.demoModalId} class="fixed top-0 left-0 w-screen h-screen z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm bg-black/60 hidden">
+            <!-- Modal Backdrop -->
+            <div class="absolute inset-0 w-full h-full modal-backdrop" data-modal-close={project.demoModalId}></div>
+            
+            <!-- Modal Content (Zoom transition) -->
+            <div class="relative bg-neutral-800 border border-neutral-700 rounded-2xl w-full max-w-3xl mx-4 transform scale-95 opacity-0 transition-all duration-300 modal-content shadow-2xl flex flex-col max-h-[90vh]">
+                <!-- Header -->
+                <div class="flex justify-between items-center p-6 border-b border-neutral-700/50">
+                    <h3 class="text-xl font-bold text-white leading-tight">{project.title}</h3>
+                    <button class="text-gray-400 hover:text-white hover:bg-neutral-700/50 rounded-lg transition-colors p-2 -mr-2" data-modal-close={project.demoModalId} aria-label="Cerrar modal">
+                        <Icons name="x" class="w-5 h-5" />
+                    </button>
+                </div>
+                <!-- Body -->
+                <div class="p-6 overflow-y-auto">
+                    <p class="text-gray-300 mb-6 leading-relaxed" data-i18n={project.i18n}>{project.description}</p>
+                    
+                    {project.demoVideo ? (
+                        <div class="rounded-xl overflow-hidden border border-neutral-800 shadow-inner bg-neutral-900">
+                            <video controls class="w-full h-auto max-h-[50vh] object-contain">
+                                <source src={project.demoVideo} type="video/mp4" />
+                                Tu navegador no soporta la reproducción de video.
+                            </video>
+                        </div>
+                    ) : project.demoImages && project.demoImages.length > 0 ? (
+                        <div class="relative w-full overflow-hidden bg-neutral-900/40 rounded-xl border border-neutral-800/50 group" data-carousel={project.demoModalId}>
+                            <!-- Track -->
+                            <div class="flex transition-transform duration-300 ease-in-out carousel-track" style="transform: translateX(0%);">
+                                {project.demoImages.map((img, index) => (
+                                    <div class="w-full flex-shrink-0 flex items-center justify-center p-4">
+                                        <img src={img} alt={`Captura de pantalla de ${project.title} - ${index + 1}`} class="h-64 md:h-80 w-auto rounded-lg object-contain bg-neutral-800/80 border border-neutral-700/50 shadow-md" loading="lazy" />
+                                    </div>
+                                ))}
+                            </div>
+                            <!-- Controls -->
+                            {project.demoImages.length > 1 && (
+                                <>
+                                    <button class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity carousel-prev focus:opacity-100 focus:outline-none" aria-label="Anterior">
+                                        <Icons name="chevron_left" class="w-6 h-6" />
+                                    </button>
+                                    <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity carousel-next focus:opacity-100 focus:outline-none" aria-label="Siguiente">
+                                        <Icons name="chevron_right" class="w-6 h-6" />
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    ) : (
+                        <div class="aspect-video bg-neutral-900 rounded-xl flex flex-col items-center justify-center border border-neutral-800 p-8 text-center shadow-inner">
+                            <Icons name="monitor" class="w-16 h-16 text-neutral-700 mb-4" />
+                            <p class="text-gray-400 font-medium" data-i18n="demoMediaSoon"></p>
+                            <p class="text-gray-500 text-sm mt-2 max-w-sm" data-i18n="demoGitHubLink"></p>
+                        </div>
+                    )}
+                    
+                    {project.githubUrl && (
+                        <div class="mt-6 flex items-center justify-center border-t border-neutral-700/50 pt-6">
+                            <a href={project.githubUrl} target="_blank" class="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white px-6 py-2.5 rounded-lg transition-colors text-sm font-medium shadow-sm">
+                                <Icons name="github" class="w-5 h-5" />
+                                Ver Código Fuente
+                            </a>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    ))}
+</article>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projectItems = document.querySelectorAll(".project-item");
+        const projectContainers = document.querySelectorAll(
+            ".project-image-container",
+        );
+
+        // Efectos hover
+        projectContainers.forEach((container) => {
+            const image = container.querySelector(".project-image");
+            const overlay = container.querySelector(".project-overlay");
+            const eyeIcon = container.querySelector(".eye-icon");
+
+            container.addEventListener("mouseenter", () => {
+                if (image) {
+                    image.style.transform = "scale(1.1)";
+                }
+                if (overlay) {
+                    overlay.style.background = "rgba(0,0,0,0.5)";
+                    overlay.style.opacity = "1";
+                }
+                if (eyeIcon) {
+                    eyeIcon.style.opacity = "1";
+                    eyeIcon.style.transform = "scale(1)";
+                }
+            });
+
+            container.addEventListener("mouseleave", () => {
+                if (image) {
+                    image.style.transform = "scale(1)";
+                }
+                if (overlay) {
+                    overlay.style.background = "rgba(0,0,0,0)";
+                    overlay.style.opacity = "0";
+                }
+                if (eyeIcon) {
+                    eyeIcon.style.opacity = "0";
+                    eyeIcon.style.transform = "scale(0.75)";
+                }
+            });
+        });
+
+        // Filtros
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const filter = btn.getAttribute("data-filter");
+
+                // Actualizar estado activo del botón
+                filterBtns.forEach((b) => {
+                    b.classList.remove("active", "text-primary");
+                    b.classList.add("text-gray-400");
+                });
+                btn.classList.remove("text-gray-400");
+                btn.classList.add("active", "text-primary");
+
+                // Filtrar proyectos
+                projectItems.forEach((item) => {
+                    const category = item.getAttribute("data-category");
+
+                    // Remover clase active de todos
+                    item.classList.remove("active");
+
+                    // Agregar clase active solo a los que coinciden
+                    if (filter === "all" || category === filter) {
+                        item.classList.add("active");
+                    }
+                });
+            });
+        });
+
+        // Mostrar todos los proyectos inicialmente
+        projectItems.forEach((item) => {
+            item.classList.add("active");
+        });
+
+        // Modals logic
+        const modalTriggers = document.querySelectorAll('[data-modal-target]');
+        const modalCloses = document.querySelectorAll('[data-modal-close]');
+
+        const openModal = (modalId) => {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                // Remove hidden to allow display text to render in DOM
+                modal.classList.remove('hidden');
+                
+                // Trigger reflow to ensure the transition works
+                void modal.offsetWidth;
+
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+                
+                const content = modal.querySelector('.modal-content');
+                if (content) {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }
+                
+                // Prevent background scrolling
+                document.body.style.overflow = 'hidden';
+            }
+        };
+
+        const closeModal = (modalId) => {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('opacity-100');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                
+                const content = modal.querySelector('.modal-content');
+                if (content) {
+                    content.classList.remove('scale-100', 'opacity-100');
+                    content.classList.add('scale-95', 'opacity-0');
+                }
+                
+                // Restore background scrolling
+                document.body.style.overflow = '';
+                
+                // Add hidden after transition
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // 300ms matches Tailwind duration-300
+            }
+        };
+
+        modalTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modalId = trigger.getAttribute('data-modal-target');
+                openModal(modalId);
+            });
+        });
+
+        modalCloses.forEach(close => {
+            close.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent clicking backdrop from firing multiple times if it bubbles
+                const modalId = close.getAttribute('data-modal-close');
+                closeModal(modalId);
+            });
+        });
+        
+        // Cierre con la tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModalElement = document.querySelector('.fixed.z-50.opacity-100');
+                if (openModalElement) {
+                    closeModal(openModalElement.id);
+                }
+            }
+        });
+
+        // Carousel Logic
+        const carousels = document.querySelectorAll('[data-carousel]');
+        carousels.forEach(carousel => {
+            const track = carousel.querySelector('.carousel-track');
+            const prevBtn = carousel.querySelector('.carousel-prev');
+            const nextBtn = carousel.querySelector('.carousel-next');
+            if (!track || !prevBtn || !nextBtn) return;
+
+            let isTransitioning = false;
+
+            const moveNext = () => {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                track.style.transition = 'transform 300ms ease-in-out';
+                track.style.transform = 'translateX(-100%)';
+            };
+
+            const movePrev = () => {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                // Move last item to front instantly
+                track.style.transition = 'none';
+                track.prepend(track.lastElementChild);
+                track.style.transform = 'translateX(-100%)';
+                
+                // Then animate moving to 0
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        track.style.transition = 'transform 300ms ease-in-out';
+                        track.style.transform = 'translateX(0%)';
+                    });
+                });
+            };
+
+            track.addEventListener('transitionend', () => {
+                if (track.style.transform === 'translateX(-100%)') {
+                    // Next button completed
+                    track.style.transition = 'none';
+                    track.appendChild(track.firstElementChild);
+                    track.style.transform = 'translateX(0%)';
+                }
+                isTransitioning = false;
+            });
+
+            nextBtn.addEventListener('click', moveNext);
+            prevBtn.addEventListener('click', movePrev);
+        });
+    });
+</script>

@@ -1,0 +1,212 @@
+---
+import Icons from "../components/icons/Icons.astro";
+---
+
+<article data-page="about" class="about active">
+    <!-- Encabezado -->
+    <header class="mb-8">
+        <h2
+            class="text-3xl font-semibold text-white mb-2"
+            data-i18n="aboutTitle"
+        >
+        </h2>
+        <div class="w-12 h-1 bg-primary rounded"></div>
+    </header>
+
+    <!-- Presentación -->
+    <section class="mb-12 text-gray-300 space-y-4 leading-relaxed">
+        <p data-i18n="aboutText1"></p>
+        <p data-i18n="aboutText2"></p>
+    </section>
+
+    <!-- Servicios -->
+    <section class="mb-12">
+        <h3 class="text-2xl font-semibold text-white mb-8" data-i18n="whatIDo">
+        </h3>
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Desarrollo web fullstack -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="square_3_stack_3d" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="webDevelopment"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="webDevelopmentDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ciberseguridad -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="shield" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="cybersecurity"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="cybersecurityDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infraestructura y despliegue -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="cloud" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="cloudImplementation"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="cloudImplementationDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultoría técnica -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="light_bulb" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="technicalConsulting"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="technicalConsultingDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automatización de procesos -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="zap" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="automation"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="automationDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calidad y mejora continua -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="check_circle" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="qualityAssurance"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="qualityAssuranceDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integración de APIs -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="code" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="apiIntegration"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="apiIntegrationDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modernización de sistemas -->
+            <div
+                class="bg-neutral-800 p-6 rounded-2xl border border-neutral-700 hover:border-neutral-600 transition-colors"
+            >
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <Icons name="settings" class="w-8 h-8 theme-icon" />
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold text-lg mb-2"
+                            data-i18n="legacyModernization"
+                        >
+                        </h4>
+                        <p
+                            class="text-gray-400 text-sm leading-relaxed"
+                            data-i18n="legacyModernizationDesc"
+                        >
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</article>

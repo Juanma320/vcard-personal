@@ -1,0 +1,28 @@
+---
+const { title = "Mi Portafolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>{title}</title>
+
+        <!-- Fuente -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- CSS global (Tailwind) -->
+        <link rel="stylesheet" href="/src/styles/global.css" />
+
+        <!-- Language Script -->
+        <script type="module" src="/src/scripts/language.js"></script>
+    </head>
+
+    <body class="theme-bg font-sans transition-colors duration-300">
+        <slot />
+    </body>
+</html>
